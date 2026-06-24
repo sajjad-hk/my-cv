@@ -1,0 +1,159 @@
+# =============================================================================
+# CV DATA — single source of truth
+# =============================================================================
+# Bullet structure:
+#   bullets:
+#     - text: "Action → Tech → Impact. E.g. Cut p99 latency on /availability
+#              from 1.2s to 180ms by batching DB lookups (Spring Boot, MSSQL)."
+#       tags: [backend]          # optional. omit for "universal" bullets.
+#
+# Tag semantics:
+#   - No `tags` field   → appears in every variant.
+#   - `tags: [backend]` → appears in `full` and `backend` variants only.
+# Built-in variants: full, backend, fullstack, ai (add more by adding tags).
+# =============================================================================
+
+name: "Sajjad Hassanpour"
+title: ""    # e.g. "Senior Software Engineer" — fill in once role at NorthGravity is settled
+
+contact:
+  email: "s.hassanpourk@gmail.com"
+  phone: "+48 881 027 465"
+  location: "Warsaw, Poland"
+  links:
+    - { label: "GitHub",   url: "https://github.com/<your-handle>" }
+    - { label: "LinkedIn", url: "https://linkedin.com/in/<your-handle>" }
+
+# Optional profile photo. Path is relative to the project root.
+#   - Common and expected on CVs in Poland and most of the EU.
+#   - Often omitted for US/UK/CA/AU applications (ATS systems mishandle images;
+#     anti-bias norms in those regions).
+#   - To suppress per-build: `typst compile --input photo=no template/cv.typ ...`
+#     or just clear this field.
+photo: "data/photo-placeholder.jpg"
+
+# 2 lines. Lead with who you are + what you do, ending on a personal hook.
+summary: >
+  Software engineer with ~10 years of experience, more recently focused on
+  backend services and architecture. I enjoy wiring different things together
+  and experimenting — lately with LLMs.\
+  Originally from Iran, in Poland since 2012. Off-hours: climbing (indoor and outdoor),
+  hiking, and biking — including doing my own bike servicing."
+
+
+# -----------------------------------------------------------------------------
+# Experience — most recent first.
+# -----------------------------------------------------------------------------
+experience:
+  - company: "NorthGravity"
+    role: "Software Engineer"          # adjust to actual title
+    location: "Warsaw, Poland"
+    start: "November 2025"
+    end: "Present"
+    summary: ""
+    bullets:
+      - text: "On a multi-area integration platform, designed a Temporal-based replacement for legacy JBPM workflow logic; modeled the new domain using domain-driven design."
+        tags: [backend]
+      - text: "Developed REST APIs exposing the platform's data layer to downstream consumers."
+        tags: [backend]
+      - text: "Diagnosed XPath queries as the bottleneck in SOAP response handling; built a small custom streaming parser that extracts only the required XML properties, making parsing ~10× faster."
+        tags: [backend]
+      - text: "Designing improvements to the platform's synchronous integration flow across system boundaries."
+        tags: [backend]
+
+  - company: "Naviparking"
+    role: "Senior Software Engineer · Solution Architect"
+    location: "Warsaw, Poland"
+    start: "June 2021"
+    end: "October 2025"
+    summary: "Smart-city parking platform. Promoted from Senior Software Engineer to Solution Architect."
+    bullets:
+      - text: "Promoted to Solution Architect for Naviparking Enterprise — a subscription parking-management product for enterprise offices comprising a user-facing app and a manager dashboard, backed by service-oriented backend modules."
+      - text: "Designed and built the booking engine service powering Naviparking Enterprise, in modern Java and Spring Boot over MongoDB."
+        tags: [backend]
+      - text: "Partnered directly with the architect to transform an existing PHP prototype of the smart-city parking platform into a production-ready, service-oriented system."
+      - text: "Designed and built backend microservices for the platform: a stateless Spring-based BFF edge service, a subscription service in Express/JavaScript over MongoDB, and config + pricing services in NestJS over MongoDB."
+        tags: [backend]
+      - text: "Set up Prometheus metrics from scratch in several backend microservices; used Grafana to investigate performance issues and bottlenecks across the platform, with OpenSearch handling log analysis."
+        tags: [backend]
+      - text: "Conducted technical interviews as part of the engineering hiring loop."
+
+  - company: "Lingaro"
+    role: "Full Stack Developer · Consultant"
+    location: "Warsaw, Poland"
+    start: "March 2016"
+    end: "May 2021"
+    summary: "First role in IT. Joined as Associate Consultant and promoted to Consultant. Recognized as a 'key talent' in 2018."
+    bullets:
+      - text: "Embedded with DOMO (US) as part of a Lingaro engagement; built and extended backend features across multiple modules of DOMO's customization platform."
+        tags: [backend]
+      - text: "Built an in-house DOMO Marketplace connector importing data from the EcoTransit platform into DOMO; shipped as a paid product on the DOMO Marketplace."
+        tags: [backend, fullstack]
+      - text: "Built embedded customized DOMO dashboards for Procter & Gamble in React/TypeScript and JavaScript, plus tooling for campaign management, scheduled alerting, and integrations with external API sources."
+        tags: [fullstack]
+      - text: "Migrated a legacy SOAP API on AWS to a simplified REST API on GCP in Java/Spring Boot, exposing the data to external clients via Basic Authentication while preserving partial backward compatibility."
+        tags: [backend]
+      - text: "Delivered BI data-view dashboards for Procter & Gamble: a SKU exploration dashboard in SmartClient and an inventory tracking dashboard in Angular, both backed by Grails/Groovy services and complex Oracle queries."
+        tags: [backend, fullstack]
+      - text: "Presented project recaps and product demos at internal engineering sessions."
+
+# -----------------------------------------------------------------------------
+# Projects — side work, OSS, personal builds. Strong differentiator.
+# Use the `ai` tag on bullets to spotlight LLM/RAG work for AI-focused variants.
+# -----------------------------------------------------------------------------
+projects:
+  - name: "AI Climbing Coach"
+    url: ""                            # add when public
+    summary: ""
+    stack: []                          # e.g. ["Python", "RAG", "Vector DB"]
+    bullets: []
+
+# -----------------------------------------------------------------------------
+# Skills — 5 buckets, rendered as a pill map at the top of the CV.
+# Keep each bucket short (4–9 items). Senior engineers don't need to list
+# every tool — items beyond ~9 dilute rather than strengthen.
+# Optional `variants: [...]` hides a group from variants not in the list.
+# -----------------------------------------------------------------------------
+skills:
+  - category: "Backend"
+    items: ["Java", "Spring Boot", "Groovy/Grails", "NestJS", "Express", "Temporal", "JPA/Hibernate", "REST", "Microservices"]
+  - category: "Frontend"
+    items: ["TypeScript", "JavaScript", "React", "Angular"]
+    variants: [fullstack, ai]
+  - category: "Data & Infra"
+    items: ["PostgreSQL", "MongoDB", "Oracle", "Kafka", "Docker", "Kubernetes", "AWS", "GCP", "Azure"]
+  - category: "Observability"
+    items: ["Prometheus", "Grafana", "OpenSearch"]
+  - category: "AI / LLM"
+    items: ["RAG", "Vector search", "MCP", "Agent systems"]
+    variants: [ai, fullstack]
+
+# -----------------------------------------------------------------------------
+# Education
+# -----------------------------------------------------------------------------
+education:
+  - school: "Warsaw University of Technology"
+    degree: "B.Sc. Computer Science"
+    location: "Warsaw, Poland"
+    start: "2012"
+    end: "2016"
+    note: "Graduated 2nd in class."
+  - school: "University of Guilan"
+    degree: "B.Sc. Mathematics"
+    location: "Rasht, Iran"
+    start: "2006"
+    end: "2011"
+    note: ""
+
+# -----------------------------------------------------------------------------
+# Certifications & Languages
+# -----------------------------------------------------------------------------
+certifications:
+  - "Oracle Certified Associate — Java 8 Programmer"
+  - "DOMO accreditation (BI platform)"
+
+languages:
+  - { name: "English", level: "Professional" }
+  - { name: "Polish",  level: "B1 (state certified)" }
+  - { name: "Persian", level: "Native" }
+
