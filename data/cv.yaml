@@ -21,8 +21,8 @@ contact:
   phone: "+48 881 027 465"
   location: "Warsaw, Poland"
   links:
-    - { label: "GitHub",   url: "https://github.com/<your-handle>" }
-    - { label: "LinkedIn", url: "https://linkedin.com/in/<your-handle>" }
+    - { label: "GitHub",   url: "https://github.com/sajjad-hk" }
+    - { label: "LinkedIn", url: "https://www.linkedin.com/in/sajjad-hassanpour-463722ab/" }
 
 # Optional profile photo. Path is relative to the project root.
 #   - Common and expected on CVs in Poland and most of the EU.
@@ -33,12 +33,9 @@ contact:
 photo: "data/photo-placeholder.jpg"
 
 # 2 lines. Lead with who you are + what you do, ending on a personal hook.
-summary: >
-  Software engineer with ~10 years of experience, more recently focused on
-  backend services and architecture. I enjoy wiring different things together
-  and experimenting — lately with LLMs.\
-  Originally from Iran, in Poland since 2012. Off-hours: climbing (indoor and outdoor),
-  hiking, and biking — including doing my own bike servicing."
+summary: |
+  Software engineer with ~10 years of experience, more recently focused on backend services and architecture. I enjoy wiring different things together and experimenting — lately with LLMs.
+  Originally from Iran, in Poland since 2012. Off-hours: climbing (indoor and outdoor), hiking, and biking — including doing my own bike servicing.
 
 
 # -----------------------------------------------------------------------------
@@ -117,11 +114,11 @@ projects:
 skills:
   - category: "Backend"
     items: ["Java", "Spring Boot", "Groovy/Grails", "NestJS", "Express", "Temporal", "JPA/Hibernate", "REST", "Microservices"]
+  - category: "Data & Infra"
+    items: ["PostgreSQL", "MongoDB", "Oracle", "Kafka", "Docker", "Kubernetes", "AWS", "GCP", "Azure"]
   - category: "Frontend"
     items: ["TypeScript", "JavaScript", "React", "Angular"]
     variants: [fullstack, ai]
-  - category: "Data & Infra"
-    items: ["PostgreSQL", "MongoDB", "Oracle", "Kafka", "Docker", "Kubernetes", "AWS", "GCP", "Azure"]
   - category: "Observability"
     items: ["Prometheus", "Grafana", "OpenSearch"]
   - category: "AI / LLM"

@@ -53,10 +53,10 @@
 #let bullet-text(b) = if type(b) == str { b } else { b.text }
 
 #let section(title) = {
-  v(0.6em)
+  v(1.8em)
   block(
     above: 0.4em,
-    below: 0.6em,
+    below: 1em,
     sticky: true,
     grid(
       columns: (auto, 1fr),
@@ -76,7 +76,7 @@
 }
 
 #let role-header(company, role, location, start, end) = {
-  block(below: 0.3em, breakable: false, sticky: true, {
+  block(below: 0.7em, breakable: false, sticky: true, {
     grid(
       columns: (1fr, auto),
       column-gutter: 1em,
@@ -94,7 +94,7 @@
 #let bullet-list(items) = {
   let visible-items = items.filter(visible)
   if visible-items.len() == 0 { return }
-  set list(indent: 0.6em, body-indent: 0.4em, spacing: 0.5em, marker: text(fill: color-accent, "‣"))
+  set list(indent: 0.6em, body-indent: 0.4em, spacing: 0.5em, marker: text(size: 7pt, fill: color-accent, "✦"))
   for it in visible-items {
     list(bullet-text(it))
   }
@@ -112,18 +112,20 @@
 )
 
 #let skill-group-pills(label, items) = block(
-  below: 0.7em,
+  below: 1.1em,
   breakable: false,
   {
-    text(
-      font: font-head,
-      size: 8pt,
-      weight: "bold",
-      tracking: 1pt,
-      fill: color-muted,
-      upper(label),
+    block(below: 0pt,
+      text(
+        font: font-head,
+        size: 8pt,
+        weight: "bold",
+        tracking: 1pt,
+        fill: color-muted,
+        upper(label),
+      )
     )
-    v(0.4em, weak: false)
+    v(0.45em, weak: false)
     for item in items {
       pill(item)
       h(3pt)
@@ -167,7 +169,7 @@
 )
 
 #if has-photo {
-  let photo-size = 2.4cm
+  let photo-size = 3.2cm
   let photo-path = if data.photo.starts-with("/") { data.photo } else { "/" + data.photo }
   grid(
     columns: (1fr, auto),
@@ -194,7 +196,7 @@
 // SUMMARY
 // =============================================================================
 #if "summary" in data and data.summary != "" {
-  v(0.8em)
+  section("Summary")
   block(above: 0.4em, par(leading: 0.6em, data.summary))
 }
 
@@ -209,9 +211,27 @@
   })
   if visible-skills.len() > 0 {
     section("Skills")
-    for group in visible-skills {
-      skill-group-pills(group.category, group.items)
-    }
+    let n = visible-skills.len()
+    let split2 = 1 + calc.ceil((n - 1) / 2)
+    grid(
+      columns: (1fr, 1fr, 1fr),
+      column-gutter: 1.5em,
+      {
+        for group in visible-skills.slice(0, 1) {
+          skill-group-pills(group.category, group.items)
+        }
+      },
+      {
+        for group in visible-skills.slice(1, split2) {
+          skill-group-pills(group.category, group.items)
+        }
+      },
+      {
+        for group in visible-skills.slice(split2) {
+          skill-group-pills(group.category, group.items)
+        }
+      },
+    )
   }
 }
 
@@ -230,7 +250,7 @@
     )
     if "summary" in job and job.summary != "" {
       block(below: 0pt, text(fill: color-muted, size: 9.5pt, style: "italic", job.summary))
-      v(0.45em, weak: false)
+      v(0.8em, weak: false)
     }
     bullet-list(job.bullets)
     v(0.4em)
@@ -314,7 +334,7 @@
       if "certifications" in data and data.certifications.len() > 0 {
         text(fill: color-muted, weight: "bold", size: 9.5pt, "Certifications")
         v(0.2em)
-        set list(indent: 0.4em, body-indent: 0.4em, spacing: 0.4em, marker: text(fill: color-accent, "‣"))
+        set list(indent: 0.4em, body-indent: 0.4em, spacing: 0.4em, marker: text(size: 7pt, fill: color-accent, "✦"))
         for c in data.certifications { list(text(size: 9.5pt, c)) }
       }
     },
@@ -322,10 +342,9 @@
       if "languages" in data and data.languages.len() > 0 {
         text(fill: color-muted, weight: "bold", size: 9.5pt, "Languages")
         v(0.2em)
+        set list(indent: 0.4em, body-indent: 0.4em, spacing: 0.4em, marker: text(size: 7pt, fill: color-accent, "✦"))
         for l in data.languages {
-          block(below: 0.2em, [
-            #text(weight: "bold", size: 9.5pt, l.name) #text(fill: color-muted, size: 9.5pt, [ — #l.level])
-          ])
+          list(text(size: 9.5pt, [#text(weight: "bold", l.name) #text(fill: color-muted, [ — #l.level])]))
         }
       }
     },
